@@ -1,0 +1,137 @@
+/* ─── Reset ─────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background-color: #e0e0e0;
+}
+
+/* ─── App Wrapper — centers the mobile frame on desktop ─────── */
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background-color: #e0e0e0;
+  padding: 32px 16px;
+}
+
+/* ─── Mobile Frame ──────────────────────────────────────────── */
+.mobile-frame {
+  width: 390px;
+  min-height: 844px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* On real mobile, fill the screen */
+@media (max-width: 430px) {
+  .app-wrapper {
+    padding: 0;
+    background-color: #ffffff;
+    align-items: stretch;
+  }
+
+  .mobile-frame {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ─── Shared Button Styles ──────────────────────────────────── */
+.btn {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 15px 16px;
+  text-align: center;
+  transition: opacity 0.15s ease;
+}
+
+.btn:active {
+  opacity: 0.85;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #6c3ce1;
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: #ddd8f5;
+  color: #6c3ce1;
+}
+
+.btn-grey {
+  background-color: #c4c4c4;
+  color: #ffffff;
+}
+
+/* ─── Floating-Label Input ──────────────────────────────────── */
+.field-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.field-wrap .field-label {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6c3ce1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.field-wrap .field-input {
+  width: 100%;
+  border: 1px solid #c8c8c8;
+  border-radius: 5px;
+  padding: 22px 12px 8px 12px;
+  font-size: 14px;
+  color: #333333;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field-wrap .field-input::placeholder {
+  color: #aaaaaa;
+  font-size: 14px;
+}
+
+.field-wrap .field-input:focus {
+  border-color: #6c3ce1;
+}
